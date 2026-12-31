@@ -21,7 +21,7 @@ n8n-nodes-video-api-hub
 
 ## Resources & Operations
 
-One node, nine resources, covering the full Video Api Hub API.
+One node, ten resources, covering the full Video Api Hub API.
 
 ### Auto Caption Video
 
@@ -59,6 +59,7 @@ Render HTML compositions to video using [Hyperframes](https://github.com/heygen-
 |-----------|-------------|
 | **Clip** | Cut a section from a video by start time and duration |
 | **Extract Multiple Clips** | Cut several segments at once (specific times or evenly spaced) |
+| **Social Export** | Center-crop to 9:16, 4:5 or 1:1 and replace audio in one MP4 render. [Preview and workflow](https://videoapihub.com/social-export) |
 | **Resize** | Change aspect ratio with presets (16:9, 9:16, 1:1, etc.) or custom dimensions |
 | **Convert Format** | Convert between MP4, WebM, MOV, and MKV |
 | **Run Custom Command** | Run a custom FFmpeg command for advanced processing |

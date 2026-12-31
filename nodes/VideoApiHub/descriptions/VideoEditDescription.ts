@@ -2,7 +2,7 @@ import type { INodeProperties } from 'n8n-workflow';
 
 const showFor = { resource: ['videoEdit'] };
 
-const allOps = ['clip', 'multiClip', 'resize', 'convertFormat', 'customCommand'];
+const allOps = ['clip', 'multiClip', 'resize', 'convertFormat', 'customCommand', 'socialExport'];
 
 export const videoEditDescription: INodeProperties[] = [
 	{
@@ -42,6 +42,12 @@ export const videoEditDescription: INodeProperties[] = [
 				action: 'Run a custom ffmpeg command',
 				description: 'Run your own FFmpeg command for advanced processing',
 			},
+			{
+				name: 'Social Export',
+				value: 'socialExport',
+				action: 'Crop a video and replace its audio',
+				description: 'Center-crop to vertical, square, or portrait and replace the soundtrack in one MP4 render',
+			},
 		],
 		default: 'clip',
 	},
@@ -58,12 +64,36 @@ export const videoEditDescription: INodeProperties[] = [
 		description: 'Paste a link to your video, or enter a file path from your storage',
 	},
 
+	{
+		displayName: 'Soundtrack Source',
+		name: 'soundtrack',
+		type: 'string',
+		required: true,
+		displayOptions: { show: { ...showFor, operation: ['socialExport'] } },
+		default: '',
+		placeholder: 'uploads/soundtrack.mp3',
+		description: 'Direct audio URL or storage key. Replaces the original sound. Short tracks end in silence and longer tracks stop with the video.',
+	},
+	{
+		displayName: 'Crop Ratio',
+		name: 'socialRatio',
+		type: 'options',
+		displayOptions: { show: { ...showFor, operation: ['socialExport'] } },
+		options: [
+			{ name: 'Vertical (9:16)', value: '9:16', description: '720 × 1280 for reels and shorts' },
+			{ name: 'Portrait (4:5)', value: '4:5', description: '720 × 900 for feed posts' },
+			{ name: 'Square (1:1)', value: '1:1', description: '720 × 720 for square posts' },
+		],
+		default: '9:16',
+		description: 'Keep the center of the video and crop the edges to fit the selected frame',
+	},
+
 	// ── Output Format ────────────────────────────────────────
 	{
 		displayName: 'Output Format',
 		name: 'outputFormat',
 		type: 'options',
-		displayOptions: { show: { ...showFor, operation: allOps } },
+		displayOptions: { show: { ...showFor, operation: allOps.filter((op) => op !== 'socialExport') } },
 		options: [
 			{ name: 'MP4 (Recommended)', value: 'mp4' },
 			{ name: 'MOV', value: 'mov' },

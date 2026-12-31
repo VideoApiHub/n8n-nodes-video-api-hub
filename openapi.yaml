@@ -242,6 +242,39 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "429": { $ref: "#/components/responses/UsageLimitExceeded" }
 
+  /v1/video/social-export:
+    post:
+      operationId: videoSocialExport
+      summary: Center-crop and replace audio in one MP4 render
+      tags: [Video]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [input, options]
+              properties:
+                input: { type: string, description: Video URL or storage key }
+                output_type: { type: string, enum: [signed_url, public_url, file, stored], default: signed_url }
+                output_format: { type: string, enum: [mp4] }
+                output_expiry: { type: integer, default: 3600 }
+                output_key: { type: string, description: Optional MP4 output key }
+                options:
+                  type: object
+                  required: [audio_key]
+                  properties:
+                    audio_key: { type: string, description: Replacement audio URL or storage key }
+                    aspect_ratio: { type: string, enum: ["9:16", "4:5", "1:1"], default: "9:16" }
+            example:
+              input: uploads/video.mp4
+              options: { audio_key: uploads/music.mp3, aspect_ratio: "9:16" }
+      responses:
+        "202": { $ref: "#/components/responses/JobAccepted" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/UsageLimitExceeded" }
+
   /v1/video/add-audio:
     post:
       operationId: videoAddAudio

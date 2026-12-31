@@ -403,7 +403,9 @@ async function executeVideo(
 ): Promise<IDataObject> {
 	const resource = this.getNodeParameter('resource', i) as string;
 	let outputFormat: string;
-	if (resource === 'videoImage') {
+	if (operation === 'socialExport') {
+		outputFormat = 'mp4';
+	} else if (resource === 'videoImage') {
 		outputFormat = this.getNodeParameter('imageFormat', i) as string;
 	} else if (resource === 'videoAudio' && operation === 'extractAudio') {
 		outputFormat = this.getNodeParameter('audioFormat', i) as string;
@@ -419,6 +421,7 @@ async function executeVideo(
 		'removeAudio',
 		'extractAudio',
 		'addAudio',
+		'socialExport',
 		'convertFormat',
 		'resize',
 		'thumbnailWithText',
@@ -442,6 +445,16 @@ async function executeVideo(
 
 	const outputOpts = this.getNodeParameter('outputOptions', i, {}) as IDataObject;
 	if (outputOpts.outputKey) baseBody.output_key = outputOpts.outputKey;
+
+	if (operation === 'socialExport') {
+		return apiRequest.call(this, 'POST', '/v1/video/social-export', {
+			...baseBody,
+			options: {
+				audio_key: this.getNodeParameter('soundtrack', i) as string,
+				aspect_ratio: this.getNodeParameter('socialRatio', i) as string,
+			},
+		});
+	}
 
 	// ── Clip ──────────────────────────────────────────────────
 	if (operation === 'clip') {

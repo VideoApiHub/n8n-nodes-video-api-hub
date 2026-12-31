@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add Edit Video → Social Export for a center crop and replacement soundtrack in one MP4 job. Requires the social-export API.
+
 ## 0.7.4
 
 - Fix n8n description casing and option ordering violations

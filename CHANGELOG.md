@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0
 
 - Add Edit Video → Social Export for a center crop and replacement soundtrack in one MP4 job. Requires the social-export API.
 
